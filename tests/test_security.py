@@ -9,5 +9,5 @@ def test_hash_and_jwt():
     assert verify_password(raw_pw, hashed)
     token = create_access_token({"sub": "test@example.com"})
     decoded = decode_token(token)
-    print("✅ Token decoded:", decoded)
+    print(" Token decoded:", decoded)
     assert decoded["sub"] == "test@example.com"

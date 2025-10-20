@@ -9,8 +9,8 @@ class Settings(BaseSettings):
     access_token_expire_minutes: int
 
     class Config:
-        env_file = ".env"   # đọc biến môi trường từ file .env
+        env_file = ".env"
 
 settings = Settings()
 if __name__ == "__main__":
-    print("✅ Loaded config:", settings.database_url)
+    print(" Loaded config:", settings.database_url)

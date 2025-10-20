@@ -27,4 +27,4 @@ def test_auth_flow():
     assert res.status_code == 200
     user_data = res.json()
     assert user_data["email"] == email
-    print("✅ Auth flow OK for", user_data["email"])
+    print("Auth flow OK for", user_data["email"])

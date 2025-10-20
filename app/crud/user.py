@@ -11,7 +11,7 @@ def get_user_by_email(db: Session, email: str):
 def get_user(db: Session, user_id: int):
     return db.query(User).filter(User.id == user_id).first()
 
-# Lấy danh sách user (có phân trang)
+# Lấy danh sách user
 def get_users(db: Session, skip: int = 0, limit: int = 10):
     return db.query(User).offset(skip).limit(limit).all()
 
@@ -20,7 +20,7 @@ def create_user(db: Session, user: UserCreate):
     db_user = User(
         email=user.email,
         full_name=user.full_name,
-        hashed_password=hash_password(user.password)  # ✅ hash password here
+        hashed_password=hash_password(user.password)  # hash password
     )
     db.add(db_user)
     db.commit()

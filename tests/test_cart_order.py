@@ -28,10 +28,10 @@ def test_cart_and_order_flow():
     # 4. Create order
     res = client.post("/orders/", headers=headers)
     assert res.status_code == 200
-    order_id = res.json()["id"]   # ✅ Đổi từ order_id → id
+    order_id = res.json()["id"]   # Đổi từ order_id → id
 
     # 5. List orders
     res = client.get("/orders/", headers=headers)
     assert any(o["id"] == order_id for o in res.json())
 
-    print("✅ Cart → Order flow works perfectly")
+    print(" Cart → Order flow works perfectly")

@@ -8,9 +8,9 @@ def test_db_connection():
     try:
         with engine.connect() as conn:
             result = conn.execute(text("SELECT 1")).scalar()
-            print("✅ Database connection OK:", result)
+            print(" Database connection OK:", result)
     except Exception as e:
-        print("❌ Database connection failed:", e)
+        print(" Database connection failed:", e)
 
 if __name__ == "__main__":
     test_db_connection()

@@ -19,34 +19,34 @@ def test_user_crud():
             full_name="Test User"
         )
         user = crud_user.create_user(db, user_in)
-        print(f"✅ [CREATE] User created: ID={user.id}, Email={user.email}")
+        print(f"[CREATE] User created: ID={user.id}, Email={user.email}")
 
         # 2️⃣ Lấy user theo email
         fetched = crud_user.get_user_by_email(db, "test@example.com")
-        print(f"✅ [READ] Get by email: ID={fetched.id}, Email={fetched.email}")
+        print(f"[READ] Get by email: ID={fetched.id}, Email={fetched.email}")
 
         # 3️⃣ Lấy user theo ID
         fetched_by_id = crud_user.get_user(db, user.id)
-        print(f"✅ [READ] Get by ID: ID={fetched_by_id.id}, Email={fetched_by_id.email}")
+        print(f"[READ] Get by ID: ID={fetched_by_id.id}, Email={fetched_by_id.email}")
 
         # 4️⃣ Lấy danh sách user
         users = crud_user.get_users(db, skip=0, limit=10)
-        print(f"✅ [LIST] Users found: {[u.email for u in users]}")
+        print(f"[LIST] Users found: {[u.email for u in users]}")
 
         # 5️⃣ Cập nhật user
         updated = crud_user.update_user(db, user.id, {"full_name": "Updated User"})
-        print(f"✅ [UPDATE] Updated user: ID={updated.id}, New Name={updated.full_name}")
+        print(f"[UPDATE] Updated user: ID={updated.id}, New Name={updated.full_name}")
 
         # 6️⃣ Xóa user
         deleted = crud_user.delete_user(db, user.id)
-        print(f"✅ [DELETE] Deleted user: ID={deleted.id}, Email={deleted.email}")
+        print(f"[DELETE] Deleted user: ID={deleted.id}, Email={deleted.email}")
 
         # 7️⃣ Kiểm tra sau khi xóa
         check = crud_user.get_user(db, user.id)
-        print(f"✅ [VERIFY] User exists after delete?: {check is not None}")
+        print(f"[VERIFY] User exists after delete?: {check is not None}")
 
     except SQLAlchemyError as e:
-        print("❌ Database error:", str(e))
+        print("Database error:", str(e))
         db.rollback()
     finally:
         db.close()
